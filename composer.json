@@ -1,0 +1,12 @@
+{
+    "name": "drupal/lazycaptcha",
+    "description": "Self-hostable CAPTCHA challenge type for Drupal. Integrates with the CAPTCHA module.",
+    "type": "drupal-module",
+    "license": "MIT",
+    "homepage": "https://lazycaptcha.com",
+    "require": {
+        "php": "^8.1",
+        "drupal/core": "^9 || ^10 || ^11",
+        "drupal/captcha": "^1.11 || ^2.0"
+    }
+}

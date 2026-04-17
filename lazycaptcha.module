@@ -1,0 +1,96 @@
+<?php
+
+/**
+ * @file
+ * LazyCaptcha module — integrates with the CAPTCHA module.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_captcha().
+ *
+ * Registers "LazyCaptcha" as a selectable CAPTCHA type in the CAPTCHA module's
+ * administration UI (admin/config/people/captcha).
+ */
+function lazycaptcha_captcha($op, $captcha_type = '') {
+    switch ($op) {
+        case 'list':
+            return ['LazyCaptcha'];
+
+        case 'generate':
+            if ($captcha_type !== 'LazyCaptcha') {
+                return NULL;
+            }
+
+            $config = \Drupal::config('lazycaptcha.settings');
+            $site_key = trim((string) $config->get('site_key'));
+
+            if ($site_key === '') {
+                return [
+                    'solution' => '',
+                    'captcha_validate' => 'lazycaptcha_captcha_validation',
+                    'form' => [
+                        '#markup' => t('LazyCaptcha is not configured. Please set the site key in <a href=":url">module settings</a>.', [
+                            ':url' => '/admin/config/people/captcha/lazycaptcha',
+                        ]),
+                    ],
+                ];
+            }
+
+            $type = $config->get('type') ?: 'auto';
+            $theme = $config->get('theme') ?: 'light';
+
+            $result = [
+                'solution' => '',
+                'captcha_validate' => 'lazycaptcha_captcha_validation',
+                'form' => [],
+            ];
+
+            $result['form']['lazycaptcha_widget'] = [
+                '#type' => 'inline_template',
+                '#template' => '<div class="lazycaptcha" data-sitekey="{{ site_key }}" data-type="{{ type }}" data-theme="{{ theme }}"></div>',
+                '#context' => [
+                    'site_key' => $site_key,
+                    'type' => $type,
+                    'theme' => $theme,
+                ],
+                '#attached' => [
+                    'library' => ['lazycaptcha/widget'],
+                ],
+            ];
+
+            // The widget injects a hidden input named `lazycaptcha-token`. We
+            // expose it to Drupal's form processor via a companion hidden
+            // element.
+            $result['form']['lazycaptcha-token'] = [
+                '#type' => 'hidden',
+                '#default_value' => '',
+                '#attributes' => ['name' => 'lazycaptcha-token'],
+            ];
+
+            return $result;
+    }
+
+    return NULL;
+}
+
+/**
+ * CAPTCHA validation callback.
+ *
+ * @param string $solution  Always empty for LazyCaptcha
+ * @param string $response  Always empty for LazyCaptcha
+ * @param array  $element   The CAPTCHA form element
+ * @param array  $form_state  Form state array
+ *
+ * @return bool  TRUE if verification passes, FALSE otherwise.
+ */
+function lazycaptcha_captcha_validation($solution, $response, $element, $form_state) {
+    /** @var \Drupal\lazycaptcha\Service\LazyCaptchaClient $client */
+    $client = \Drupal::service('lazycaptcha.client');
+
+    $token = \Drupal::request()->request->get('lazycaptcha-token', '');
+    $remote_ip = \Drupal::request()->getClientIp();
+
+    return $client->check((string) $token, $remote_ip);
+}

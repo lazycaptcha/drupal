@@ -1,0 +1,6 @@
+site_key: ''
+secret_key: ''
+base_url: 'https://lazycaptcha.com'
+type: 'auto'
+theme: 'light'
+timeout: 5

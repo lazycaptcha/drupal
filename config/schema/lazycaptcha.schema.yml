@@ -1,0 +1,22 @@
+lazycaptcha.settings:
+  type: config_object
+  label: 'LazyCaptcha settings'
+  mapping:
+    site_key:
+      type: string
+      label: 'Site key'
+    secret_key:
+      type: string
+      label: 'Secret key'
+    base_url:
+      type: uri
+      label: 'LazyCaptcha URL'
+    type:
+      type: string
+      label: 'Challenge type'
+    theme:
+      type: string
+      label: 'Widget theme'
+    timeout:
+      type: integer
+      label: 'Verification timeout (seconds)'

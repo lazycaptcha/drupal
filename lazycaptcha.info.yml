@@ -1,0 +1,8 @@
+name: LazyCaptcha
+type: module
+description: 'Self-hostable CAPTCHA challenge type for Drupal. Integrates with the CAPTCHA module.'
+package: CAPTCHA
+core_version_requirement: ^9 || ^10 || ^11
+dependencies:
+  - captcha:captcha
+configure: lazycaptcha.settings

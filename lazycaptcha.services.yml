@@ -1,0 +1,7 @@
+services:
+  lazycaptcha.client:
+    class: Drupal\lazycaptcha\Service\LazyCaptchaClient
+    arguments:
+      - '@config.factory'
+      - '@http_client'
+      - '@logger.factory'

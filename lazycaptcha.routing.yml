@@ -1,0 +1,7 @@
+lazycaptcha.settings:
+  path: '/admin/config/people/captcha/lazycaptcha'
+  defaults:
+    _form: '\Drupal\lazycaptcha\Form\SettingsForm'
+    _title: 'LazyCaptcha settings'
+  requirements:
+    _permission: 'administer CAPTCHA settings'

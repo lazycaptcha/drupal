@@ -1,0 +1,8 @@
+widget:
+  version: 0.1.0
+  js:
+    # Loaded via inline JS at runtime from the configured base_url; this entry
+    # exists so Drupal's library system knows our widget script is a library.
+    {}
+  dependencies:
+    - core/drupal

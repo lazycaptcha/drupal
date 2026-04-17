@@ -1,0 +1,5 @@
+lazycaptcha.settings:
+  title: 'LazyCaptcha'
+  description: 'Configure LazyCaptcha integration.'
+  parent: captcha.settings
+  route_name: lazycaptcha.settings
