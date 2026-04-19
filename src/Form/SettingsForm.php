@@ -62,6 +62,8 @@ class SettingsForm extends ConfigFormBase {
                 'pow' => $this->t('Proof of Work (invisible)'),
                 'behavioral' => $this->t('Behavioral (invisible)'),
                 'text_math' => $this->t('Text / Math'),
+                'press_hold' => $this->t('Press and Hold'),
+                'rotate_align' => $this->t('Rotate to Align (high-friction, 3 rounds)'),
             ],
             '#default_value' => $config->get('type') ?: 'auto',
         ];
@@ -71,6 +73,7 @@ class SettingsForm extends ConfigFormBase {
             '#options' => [
                 'light' => $this->t('Light'),
                 'dark' => $this->t('Dark'),
+                'auto' => $this->t('Auto (follow site / OS preference)'),
             ],
             '#default_value' => $config->get('theme') ?: 'light',
         ];
