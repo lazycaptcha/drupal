@@ -32,7 +32,8 @@ drush en lazycaptcha
 
 1. Go to **Configuration → People → CAPTCHA → LazyCaptcha settings** (or `/admin/config/people/captcha/lazycaptcha`)
 2. Paste your **Site Key** and **Secret Key** from your LazyCaptcha dashboard
-3. Save
+3. (Optional) Choose a widget preset or width override
+4. Save
 
 ## Enable on a form
 
@@ -41,7 +42,7 @@ drush en lazycaptcha
 3. Set **Challenge type** to `LazyCaptcha`
 4. Save
 
-From now on, that form renders the LazyCaptcha widget and rejects submissions that fail verification.
+From now on, that form renders the LazyCaptcha widget and rejects submissions that fail verification. `newsletter` stays intentionally skinny, while any width override is capped at `500px` by the hosted widget.
 
 ## How it works
 

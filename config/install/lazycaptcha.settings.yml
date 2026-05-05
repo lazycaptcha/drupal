@@ -2,5 +2,7 @@ site_key: ''
 secret_key: ''
 base_url: 'https://lazycaptcha.com'
 type: 'auto'
-theme: 'light'
+theme: 'auto'
+widget: 'standard'
+width: ''
 timeout: 5

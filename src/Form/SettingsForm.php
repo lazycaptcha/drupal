@@ -63,7 +63,7 @@ class SettingsForm extends ConfigFormBase {
                 'behavioral' => $this->t('Behavioral (invisible)'),
                 'text_math' => $this->t('Text / Math'),
                 'press_hold' => $this->t('Press and Hold'),
-                'rotate_align' => $this->t('Rotate to Align (high-friction, 3 rounds)'),
+                'rotate_align' => $this->t('Rotate to Align (high-friction, multi-round)'),
             ],
             '#default_value' => $config->get('type') ?: 'auto',
         ];
@@ -75,7 +75,25 @@ class SettingsForm extends ConfigFormBase {
                 'dark' => $this->t('Dark'),
                 'auto' => $this->t('Auto (follow site / OS preference)'),
             ],
-            '#default_value' => $config->get('theme') ?: 'light',
+            '#default_value' => $config->get('theme') ?: 'auto',
+        ];
+        $form['widget']['widget'] = [
+            '#type' => 'select',
+            '#title' => $this->t('Widget preset'),
+            '#options' => [
+                'standard' => $this->t('Standard'),
+                'compact' => $this->t('Compact'),
+                'newsletter' => $this->t('Newsletter'),
+                'login' => $this->t('Login'),
+            ],
+            '#default_value' => $config->get('widget') ?: 'standard',
+            '#description' => $this->t('Newsletter stays intentionally skinny. Login keeps the sequence UI minimal.'),
+        ];
+        $form['widget']['width'] = [
+            '#type' => 'textfield',
+            '#title' => $this->t('Width override'),
+            '#description' => $this->t('Optional CSS width value. The hosted widget caps widths at 500px.'),
+            '#default_value' => $config->get('width') ?: '',
         ];
 
         $form['network'] = [
@@ -100,6 +118,8 @@ class SettingsForm extends ConfigFormBase {
             ->set('base_url', rtrim($form_state->getValue('base_url'), '/'))
             ->set('type', $form_state->getValue('type'))
             ->set('theme', $form_state->getValue('theme'))
+            ->set('widget', $form_state->getValue('widget'))
+            ->set('width', trim((string) $form_state->getValue('width')))
             ->set('timeout', (int) $form_state->getValue('timeout'))
             ->save();
 

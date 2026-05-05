@@ -17,6 +17,12 @@ lazycaptcha.settings:
     theme:
       type: string
       label: 'Widget theme'
+    widget:
+      type: string
+      label: 'Widget preset'
+    width:
+      type: string
+      label: 'Width override'
     timeout:
       type: integer
       label: 'Verification timeout (seconds)'

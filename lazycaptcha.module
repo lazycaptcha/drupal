@@ -39,7 +39,14 @@ function lazycaptcha_captcha($op, $captcha_type = '') {
             }
 
             $type = $config->get('type') ?: 'auto';
-            $theme = $config->get('theme') ?: 'light';
+            $theme = $config->get('theme') ?: 'auto';
+            $widget = $config->get('widget') ?: 'standard';
+            $width = trim((string) ($config->get('width') ?: ''));
+            $template = '<div class="lazycaptcha" data-sitekey="{{ site_key }}" data-type="{{ type }}" data-theme="{{ theme }}" data-widget="{{ widget }}"';
+            if ($width !== '') {
+                $template .= ' data-width="{{ width }}"';
+            }
+            $template .= '></div>';
 
             $result = [
                 'solution' => '',
@@ -49,11 +56,13 @@ function lazycaptcha_captcha($op, $captcha_type = '') {
 
             $result['form']['lazycaptcha_widget'] = [
                 '#type' => 'inline_template',
-                '#template' => '<div class="lazycaptcha" data-sitekey="{{ site_key }}" data-type="{{ type }}" data-theme="{{ theme }}"></div>',
+                '#template' => $template,
                 '#context' => [
                     'site_key' => $site_key,
                     'type' => $type,
                     'theme' => $theme,
+                    'widget' => $widget,
+                    'width' => $width,
                 ],
                 '#attached' => [
                     'library' => ['lazycaptcha/widget'],
